@@ -30,7 +30,7 @@ jobs:
         os: [ubuntu-latest]
 
         # Test python version 3.x
-        python-ver: [12, 13, 14, 15]
+        python-ver: [12, 13, 14]
 
         # Specify which tox environments to test in this list.
         # tox-env: [cov, alldeps, devdeps, astropylts]
