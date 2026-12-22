@@ -26,6 +26,13 @@ def plot_triangle(
     # read in data
     with fits.open(beast_stats_file) as hdu:
         stats_table = hdu[1].data
+        available_columns = set(stats_table.dtype.names)
+
+    param_list = [
+        param
+        for param in param_list
+        if param + "_p50" in available_columns
+    ]
 
     # figure
     fig = plt.figure(figsize=(4 * n_params, 4 * n_params))

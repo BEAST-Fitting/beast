@@ -43,11 +43,16 @@ def plot_completeness(
         name of the file in which to save the output plot
     """
 
-    n_params = len(param_list)
-
     # If there are subgrids, we can't read them all into memory.  Therefore,
     # we'll go through each one and just grab the relevant parts.
     compl_table_list = []
+    available_param_list = set(param_list)
+    for physgrid, _ in zip(
+        np.atleast_1d(physgrid_list), np.atleast_1d(noise_model_list)
+    ):
+        modelsedgrid = SEDGrid(str(physgrid))
+        available_param_list.intersection_update(modelsedgrid.keys())
+    param_list = [param for param in param_list if param in available_param_list]
 
     # make a table for each physics model + noise model
     for physgrid, noise_model in zip(
@@ -56,6 +61,7 @@ def plot_completeness(
 
         # get the physics model grid - includes priors
         modelsedgrid = SEDGrid(str(physgrid))
+        param_list = [param for param in param_list if param in modelsedgrid.keys()]
         # get list of filters
         short_filters = [
             filter.split(sep="_")[-1].upper() for filter in modelsedgrid.filters
@@ -79,6 +85,8 @@ def plot_completeness(
 
     # stack all the tables into one
     compl_table = vstack(compl_table_list)
+
+    n_params = len(param_list)
 
     # import pdb; pdb.set_trace()
 
