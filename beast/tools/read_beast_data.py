@@ -104,7 +104,7 @@ def read_noise_data(
 
 def read_sed_data(
     filename,
-    param_list=["Av", "Rv", "f_A", "M_ini", "logA", "Z", "distance"],
+    param_list=None,
     return_params=False,
 ):
     """
@@ -115,10 +115,10 @@ def read_sed_data(
     filename : string
         name of the file with the BEAST physicsmodel grid
 
-    param_list : list of strings
-        The set of parameters to extract (default: Av, Rv, f_A, M_ini, logA, Z,
-        distance).  If set to 'all', extract all parameters and model fluxes in
-        the grid.
+    param_list : list of strings or None
+        The set of parameters to extract.  If None, use the standard parameter
+        list and skip parameters not present in the grid.  If set to 'all',
+        extract all parameters and model fluxes in the grid.
 
     return_params : boolean (default=False)
         If True, return the list of keywords for all parameters and model fluxes
@@ -136,6 +136,9 @@ def read_sed_data(
         if param_list is None, return the list of parameter options
     """
     sed_data = {}
+    default_param_list = param_list is None
+    if default_param_list:
+        param_list = ["Av", "Rv", "f_A", "M_ini", "logA", "Z", "distance"]
 
     # open files for reading
     with h5py.File(filename, "r") as sed_hdf:
@@ -150,6 +153,12 @@ def read_sed_data(
 
         # get parameters
         for param in tqdm(param_list, desc="reading sed data"):
+            if (
+                default_param_list
+                and param not in grid_param_list
+                and param not in ("lamb", "seds", "filters")
+            ):
+                continue
             # grid parameter
             if param in grid_param_list:
                 sed_data[param] = sed_hdf["grid"][param]

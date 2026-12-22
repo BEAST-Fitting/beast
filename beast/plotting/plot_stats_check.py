@@ -37,15 +37,22 @@ def make_diagnostic_plots(statsfile, suffix="Exp", figsize=(10, 5.5)):
     """
     stats = Table.read(statsfile)
     base_cnames = ["logT", "logL", "Av", "Rv", "f_A"]
+    base_cnames = [
+        name for name in base_cnames if "{}_{}".format(name, suffix) in stats.colnames
+    ]
     cnames = ["{}_{}".format(n, suffix) for n in base_cnames]
-    plot_pairs = [
-        [cnames[0], cnames[1]],  # logL vs logT
-        [cnames[0], "chi2min"],  # chi2 vs logT
-        [cnames[2], cnames[3]],  # Rv vs Av
-        [cnames[0], cnames[2]],  # Av vs logT
-        [cnames[1], cnames[2]],  # Av vs logL
-        [cnames[2], cnames[4]],
-    ]  # f_A vs Av
+    plot_pairs = []
+    if "logT" in base_cnames and "logL" in base_cnames:
+        plot_pairs.append([cnames[base_cnames.index("logT")], cnames[base_cnames.index("logL")]])
+        plot_pairs.append([cnames[base_cnames.index("logT")], "chi2min"])
+    if "Av" in base_cnames and "Rv" in base_cnames:
+        plot_pairs.append([cnames[base_cnames.index("Rv")], cnames[base_cnames.index("Av")]])
+    if "logT" in base_cnames and "Av" in base_cnames:
+        plot_pairs.append([cnames[base_cnames.index("logT")], cnames[base_cnames.index("Av")]])
+    if "logL" in base_cnames and "Av" in base_cnames:
+        plot_pairs.append([cnames[base_cnames.index("logL")], cnames[base_cnames.index("Av")]])
+    if "Av" in base_cnames and "f_A" in base_cnames:
+        plot_pairs.append([cnames[base_cnames.index("Av")], cnames[base_cnames.index("f_A")]])
     fig, axes = plt.subplots(2, 3, figsize=figsize)
     ax = axes.ravel()
     for i, pair in enumerate(plot_pairs):

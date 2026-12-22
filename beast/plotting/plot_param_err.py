@@ -39,6 +39,17 @@ def plot_param_err(
     # read in data
     with fits.open(beast_stats_file) as hdu:
         stats_table = hdu[1].data
+        available_columns = set(stats_table.dtype.names)
+
+    param_list = [
+        param
+        for param in param_list
+        if (
+            param + "_p50" in available_columns
+            and param + "_p16" in available_columns
+            and param + "_p84" in available_columns
+        )
+    ]
 
     n_param = len(param_list)
     cmap = plt.get_cmap(colormap)

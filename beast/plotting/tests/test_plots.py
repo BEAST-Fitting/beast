@@ -1,10 +1,36 @@
 import matplotlib.pyplot as plt
 import pytest
 
-from beast.plotting import plot_indiv_fit, plot_cmd, plot_cmd_with_fits, plot_filters
+from astropy.table import Table
+
+from beast.plotting import (
+    plot_indiv_fit,
+    plot_cmd,
+    plot_cmd_with_fits,
+    plot_filters,
+    plot_param_vs_chi2min,
+)
 from beast.tests.helpers import download_rename
 
 plt.switch_backend("agg")
+
+
+def test_param_vs_chi2min_nofA():
+    stats = Table(
+        {
+            "Av_Exp": [1.0],
+            "logA_Exp": [6.0],
+            "M_ini_Exp": [10.0],
+            "Rv_Exp": [3.1],
+            "Z_Exp": [0.02],
+            "chi2min": [5.0],
+        }
+    )
+
+    fig = plot_param_vs_chi2min.make_param_vs_chi2min_plots(stats)
+    labels = [axis.get_xlabel() for axis in fig.axes]
+    assert not any("f_A" in label or "f_{A}" in label for label in labels)
+    plt.close(fig)
 
 
 @pytest.mark.remote_data

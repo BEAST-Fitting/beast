@@ -54,22 +54,22 @@ source_suffix = ".rst"
 master_doc = "index"
 
 # Treat everything in single ` as a Python reference.
-default_role = 'py:obj'
+default_role = "py:obj"
 
 # -- Options for intersphinx extension ---------------------------------------
 
 # Example configuration for intersphinx: refer to the Python standard library.
 intersphinx_mapping = {
-    'python': ('https://docs.python.org/', None),
-    'numpy': ('https://docs.scipy.org/doc/numpy/', None),
-    'Astropy': ('https://docs.astropy.org/en/stable/', None),  # Example entry
+    "python": ("https://docs.python.org/", None),
+    "numpy": ("https://docs.scipy.org/doc/numpy/", None),
+    "Astropy": ("https://docs.astropy.org/en/stable/", None),  # Example entry
 }
 
 # -- Options for HTML output -------------------------------------------------
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
-#html_theme = "alabaster"
+# html_theme = "alabaster"
 html_theme = "classic"
 
 # Add any paths that contain custom static files (such as style sheets) here,
@@ -88,8 +88,10 @@ autoclass_content = "both"
 
 # -- Other options ----------------------------------------------------------
 
-# this site has a rate limiter that is often tripped during testing, ignore to 
+# this site has a rate limiter that is often tripped during testing, ignore to
 # avoid automated testing failure
 linkcheck_ignore = [
-    r'https://stev.oapd.inaf.it/cgi-bin/cmd',
+    r"https://scixplorer\.org/*",
+    r"https://stev.oapd.inaf.it/*",
+    r"https://vizier.u-strasbg.fr/",
 ]

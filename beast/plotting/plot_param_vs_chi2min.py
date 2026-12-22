@@ -34,10 +34,13 @@ def make_param_vs_chi2min_plots(stats, suffix="Exp", figsize=(20, 10)):
     """
 
     base_cnames = ["Av", "logA", "M_ini", "Rv", "f_A", "Z"]
+    base_cnames = [
+        name for name in base_cnames if "{}_{}".format(name, suffix) in stats.colnames
+    ]
     cnames = ["{}_{}".format(n, suffix) for n in base_cnames]
     ycol = "chi2min"
     plot_pairs = [[name, ycol] for name in cnames]
-    xlog_decide = [False, False, True, False, False, False]
+    xlog_decide = [name in ("M_ini",) for name in base_cnames]
     fig, axes = plt.subplots(2, 3, figsize=figsize)
     ax = axes.ravel()
     for i, pair in enumerate(plot_pairs):

@@ -44,9 +44,28 @@ def plot_param_recovery(
 
     # parameters to plot
     param_list = ["Av", "logA", "M_ini", "Rv", "f_A", "Z", "distance"]
+    filtered_param_lists = []
+    for sim_stats, recov_stats in zip(
+        np.atleast_1d(sim_data_list), np.atleast_1d(stats_file_list)
+    ):
+        with fits.open(sim_stats) as hdu_sim, fits.open(recov_stats) as hdu_recov:
+            sim_columns = set(hdu_sim[1].columns.names)
+            recov_columns = set(hdu_recov[1].columns.names)
+        filtered_param_lists.append(
+            [
+                param
+                for param in param_list
+                if param in sim_columns and param + "_p50" in recov_columns
+            ]
+        )
+    param_list = [
+        param for param in param_list if all(param in p for p in filtered_param_lists)
+    ]
     n_param = len(param_list)
 
     # number of files
+    sim_data_list = np.atleast_1d(sim_data_list)
+    stats_file_list = np.atleast_1d(stats_file_list)
     n_stat = len(sim_data_list)
 
     # figure
