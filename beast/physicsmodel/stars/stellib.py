@@ -280,8 +280,8 @@ def interp(T0, g0, Z0, L0, T, g, Z, dT_max=0.1, eps=1e-6, weight=1.0):
         if (Z_inf > 0.0) & (Z_sup > 0.0):
             if (Z_sup - Z_inf) > 0.0:
                 fz = (Z0 - Z_inf) / (Z_sup - Z_inf)
-                weights[:4] *= fz
-                weights[4:8] *= 1.0 - fz
+                weights[:4] *= 1.0 - fz
+                weights[4:8] *= fz
             else:
                 weights[:8] *= 0.5
 
