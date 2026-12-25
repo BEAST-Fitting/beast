@@ -1,6 +1,6 @@
 2.2 (unreleased)
 ================
-- no changes yet
+- fixed DensityMap.tile_for_position using the RA index limits for the DEC index
 
 2.1 (2025-05-16)
 ================

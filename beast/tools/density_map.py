@@ -70,8 +70,8 @@ class DensityMap:
         i_ra = min(i_ra, self.max_i_ra)
 
         i_dec = np.searchsorted(self.dec_grid[:-1], dec, side="right") - 1
-        i_dec = max(i_dec, self.min_i_ra)
-        i_dec = min(i_dec, self.max_i_ra)
+        i_dec = max(i_dec, self.min_i_dec)
+        i_dec = min(i_dec, self.max_i_dec)
 
         # Use index pair to row index map
         return self.tile_for_ij[(i_ra, i_dec)]
